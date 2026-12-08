@@ -1,173 +1,550 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Manil Shrestha - ML Engineer & AI Researcher specializing in LLM trustability, knowledge graphs, and explainable AI">
-    <meta name="keywords" content="Machine Learning, AI Research, LLM, Knowledge Graphs, Explainable AI, ML Engineer">
-    <meta name="author" content="Manil Shrestha">
-    <title>Manil Shrestha | ML Engineer & AI Researcher</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manil Shrestha — Quant Researcher. Models chaos.</title>
+  <meta name="description" content="Manil Shrestha is a Quant Researcher at Hard Eight with a PhD in Computer Science from Drexel University: trustworthy generative AI through security, safety, grounding, and verification.">
+  <meta name="author" content="Manil Shrestha">
+  <link rel="canonical" href="https://manil.app/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EFEBE3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Manil Shrestha">
+  <meta property="og:url" content="https://manil.app/">
+  <meta property="og:title" content="Manil Shrestha models chaos.">
+  <meta property="og:description" content="Quant Researcher at Hard Eight. PhD, Drexel University — trustworthy generative AI: security, safety, grounding, and verification.">
+  <meta property="og:image" content="https://manil.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="“Manil Shrestha models chaos.” set in a large serif beside a Lorenz attractor drawn in fine lines.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){}})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Manil Shrestha",
+    "url": "https://manil.app/",
+    "image": "https://manil.app/assets/og.png",
+    "jobTitle": "Quantitative Research Analyst",
+    "worksFor": { "@type": "Organization", "name": "Hard Eight" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Drexel University" },
+      { "@type": "CollegeOrUniversity", "name": "Kathmandu University" }
+    ],
+    "knowsAbout": ["Quantitative research", "Statistical modeling", "Machine learning", "Large language models", "Knowledge graphs", "Conformal prediction", "AI security"],
+    "sameAs": [
+      "https://www.linkedin.com/in/manil-shrestha",
+      "https://scholar.google.com/citations?user=XSgojYkAAAAJ",
+      "https://github.com/ManilShrestha"
+    ]
+  }
+  </script>
+  <script src="js/chaos.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">MS</a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link active">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="projects.html" class="nav-link">Projects</a></li>
-                <li><a href="publications.html" class="nav-link">Publications</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 64 64"><path d="M49.3 49.0 L48.0 48.4 L46.5 47.3 L44.9 45.9 L43.4 44.2 L41.9 42.4 L40.5 40.6 L39.2 38.8 L38.1 37.1 L37.1 35.4 L36.2 33.8 L35.5 32.2 L34.9 30.8 L34.4 29.3 L34.0 28.0 L33.7 26.7 L33.4 25.4 L33.2 24.2 L33.1 23.1 L33.0 22.0 L33.0 20.9 L33.0 19.9 L33.1 19.0 L33.2 18.1 L33.3 17.2 L33.4 16.4 L33.6 15.6 L33.8 14.9 L34.1 14.2 L34.4 13.6 L34.8 13.1 L35.2 12.6 L35.7 12.2 L36.2 11.9 L36.8 11.8 L37.6 11.8 L38.4 11.9 L39.3 12.3 L40.3 13.0 L41.4 13.9 L42.7 15.3 L44.0 17.1 L45.5 19.5 L47.1 22.4 L48.6 25.9 L50.1 29.9 L51.5 34.2 L52.7 38.8 L53.5 43.1 L53.9 47.0 L53.8 50.1 L53.2 52.1 L52.2 53.0 L50.7 52.8 L48.9 51.8 L46.9 50.2 L44.9 48.2 L42.9 46.0 L41.0 43.8 L39.2 41.6 L37.6 39.5 L36.3 37.6 L35.0 35.7 L34.0 34.0 L33.1 32.3 L32.4 30.8 L31.8 29.3 L31.2 27.9 L30.8 26.6 L30.4 25.4 L30.1 24.2 L29.8 23.0 L29.5 22.0 L29.3 20.9 L29.0 20.0 L28.8 19.0 L28.5 18.2 L28.2 17.4 L27.9 16.6 L27.6 15.9 L27.2 15.3 L26.8 14.8 L26.3 14.3 L25.8 14.0 L25.2 13.7 L24.5 13.6 L23.8 13.7 L22.9 14.0 L22.0 14.5 L20.9 15.3 L19.8 16.5 L18.5 18.1 L17.1 20.1 L15.7 22.7 L14.3 25.7 L12.9 29.2 L11.6 33.1 L10.4 37.1 L9.6 41.1 L9.1 44.8 L9.0 47.8 L9.4 50.0 L10.2 51.3 L11.4 51.6 L12.9 51.0 L14.6 49.8 L16.4 48.2 L18.3 46.2 L20.1 44.2 L21.8 42.1 L23.3 40.1 L24.7 38.2 L25.9 36.3 L26.9 34.6 L27.8 32.9 L28.6 31.3 L29.2 29.8 L29.7 28.4 L30.1 27.1 L30.5 25.8 L30.8 24.5 L31.0 23.3 L31.3 22.2 L31.4 21.1 L31.6 20.1 L31.7 19.1 L31.9 18.1 L32.0 17.2 L32.1 16.3 L32.3 15.5 L32.4 14.7 L32.6 13.9 L32.8 13.2 L33.0 12.5 L33.2 11.9 L33.5 11.3 L33.8 10.7 L34.1 10.3 L34.5 9.8 L35.0 9.5 L35.5 9.2 L36.1 9.0 L36.8 9.0 L37.6 9.1 L38.5 9.4 L39.5 10.0 L40.6 10.9 L41.9 12.2 L43.3 13.9 L44.9 16.2 L46.5 19.2 L48.3 22.7 L50.0 27.0 L51.6 31.8 L53.1 37.0 L54.2 42.1 L54.9 46.9 L55.0 50.8 L54.5 53.5 L53.5 54.9 L51.9 55.0 L50.0 54.0 L47.8 52.3 L45.5 50.1 L43.3 47.6 L41.1 45.2 L39.1 42.8 L37.3 40.6 L35.7 38.5 L34.3 36.5 L33.1 34.7 L32.1 33.1 L31.3 31.5 L30.6 30.1 L30.0 28.7 L29.4 27.4 L29.0 26.2 L28.6 25.1 L28.2 24.0 L27.8 23.0 L27.4 22.1 L27.1 21.3 L26.7 20.5 L26.3 19.8 L25.9 19.2 L25.4 18.7 L24.8 18.3 L24.3 18.1 L23.6 18.0 L22.9 18.0 L22.1 18.3 L21.2 18.8 L20.3 19.6 L19.3 20.6 L18.2 22.0 L17.0 23.8 L15.9 25.9 L14.7 28.4 L13.6 31.2 L12.6 34.2 L11.8 37.3 L11.2 40.3 L10.9 43.0 L10.8 45.2 L11.2 46.9 L11.8 47.8 L12.7 48.2 L13.8 47.9 L15.2 47.1 L16.6 45.9 L18.0 44.4 L19.4 42.8 L20.8 41.1 L22.1 39.4"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Manil Shrestha — back to top">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-name">Manil Shrestha</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ol>
+          <li><a href="#about"><span class="nn">01</span>About</a></li>
+          <li><a href="#research"><span class="nn">02</span>Research</a></li>
+          <li><a href="#papers"><span class="nn">03</span>Papers</a></li>
+          <li><a href="#path"><span class="nn">04</span>Path</a></li>
+          <li><a href="#contact"><span class="nn">05</span>Contact</a></li>
+        </ol>
+        <p class="menu-foot">Quant Researcher at Hard Eight<br>PhD, Computer Science, Drexel University</p>
+      </nav>
+      <div class="header-tools">
+        <button class="theme-btn" type="button" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Now — Quant Researcher at Hard Eight</p>
+
+        <div class="hero-main">
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span>Manil Shrestha</span></span>
+            <span class="line"><span><em>models <span class="hl">chaos.</span></em><a class="fn-ref" href="#fn-chaos" aria-label="Footnote">*</a></span></span>
+          </h1>
+
+          <div class="hero-row">
+            <p class="hero-lede">Quant Researcher at Hard Eight. PhD in Computer Science from Drexel University, on making generative AI secure, safe, grounded, and verifiable.</p>
+            <div class="hero-cta">
+              <a class="btn btn-solid" href="#papers">Read the papers <span class="arr arr-down" aria-hidden="true">↓</span></a>
+              <a class="btn btn-line" href="#contact">Say hello <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+            <figure class="fig">
+              <figcaption>
+                <span class="fig-head">
+                  <span class="fig-label">Fig. 01 — Lorenz ensemble</span>
+                  <button class="fig-btn" type="button">Flap a butterfly ↻</button>
+                </span>
+                <span class="fig-text">48 trajectories released ~10<sup>−6</sup> apart. Watch them disagree.</span>
+                <span class="fig-read" aria-hidden="true">
+                  <span>t <b data-t>0.00</b></span>
+                  <span>spread <b data-spread>10<sup>−6</sup></b></span>
+                  <svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline points=""/><circle r="3" cx="-10" cy="-10"/></svg>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="footnote" id="fn-chaos"><span aria-hidden="true">*</span>Past performance of models is not indicative of future chaos.</p>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" role="region" aria-label="Citation ticker (Google Scholar, December 2026)">
+      <div class="ticker-track" data-ticker data-asof="Dec 2026">
+        <div class="ticker-group">
+          <span class="tk"><b>Citations</b><span class="v">148</span><span class="d">▲ 77 YTD</span></span>
+          <span class="tk"><b>h-index</b><span class="v">5</span></span>
+          <span class="tk"><b>i10-index</b><span class="v">4</span></span>
+          <span class="tk"><b>$PWN</b><span class="v">81</span><span class="d">▲</span></span>
+          <span class="tk"><span class="m">Not investment advice</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="label"><span class="n">(01)</span>About</p>
+        <div class="about-top">
+          <h2 class="statement" id="about-title" data-reveal>I believe in AI that is intelligent but not <em>confidently incorrect.</em></h2>
+          <dl class="facts" data-reveal>
+            <div><dt>Role</dt><dd>Quantitative Research Analyst, Hard Eight</dd></div>
+            <div><dt>Education</dt><dd>PhD &amp; MS, Computer Science, Drexel University<br>B.E., Computer Engineering, Kathmandu University</dd></div>
+            <div><dt>Research</dt><dd>LLM&nbsp;security&nbsp;· knowledge&nbsp;graphs&nbsp;· conformal&nbsp;prediction</dd></div>
+            <div><dt>Toolkit</dt><dd>Python&nbsp;· C++&nbsp;· PyTorch&nbsp;· Hugging&nbsp;Face&nbsp;· Spark&nbsp;· Kafka</dd></div>
+            <div><dt>Honors</dt><dd>Winner, Philly CodeFest 2024 (Advanced Track)</dd></div>
+            <div><dt>Speaks</dt><dd>English&nbsp;· Nepali&nbsp;· Nepal&nbsp;Bhasa</dd></div>
+          </dl>
+        </div>
+
+        <div class="about-cols">
+          <p data-reveal>My PhD at Drexel University asked what it takes to trust generative AI, and answered in four words: security, safety, grounding, and verification. In practice, that meant benchmarking LLMs as penetration testers, sharding transformers across parties who don’t trust each other, grounding answers in knowledge graphs, and putting statistical guarantees on what models pull out of clinical text.</p>
+          <p data-reveal>I’m a computer scientist by training, and I love to build things: nearly five years shipping production software at LIS Nepal, from intern to senior engineer; freelancing through Toptal; then ML research internships at Block Entropy and RespondHealth alongside the PhD. Today I’m a Quant Researcher at Hard Eight, which is a fancy way of saying I model chaos for a living.</p>
+        </div>
+
+        <dl class="stats" data-reveal>
+          <div class="stat"><dt>Citations</dt><dd data-stat="citations">148</dd></div>
+          <div class="stat"><dt>h-index</dt><dd data-stat="h">5</dd></div>
+          <div class="stat"><dt>Publications</dt><dd data-stat="papers">12</dd></div>
+          <div class="stat"><dt>Years building software</dt><dd>10+</dd></div>
+        </dl>
+        <p class="note">Citation metrics from Google Scholar, December 2026.</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 RESEARCH ============ -->
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="wrap split">
+        <div class="split-aside">
+          <div class="sticky">
+            <p class="label"><span class="n">(02)</span>Research</p>
+            <h2 class="h2" id="research-title">Trust, in <em>four</em> words.</h2>
+            <p class="aside-note">The pillars of my dissertation, <cite>Trustworthy Generative AI through Security, Safety, Grounding, and Verification</cite> (Drexel University, 2026), and the work behind each.</p>
+          </div>
+        </div>
+
+        <div class="split-body pillars">
+          <article class="pillar" data-reveal>
+            <div class="pillar-top">
+              <span class="pillar-n">01</span>
+              <svg class="glyph" viewBox="0 0 60 60" aria-hidden="true">
+                <path class="s" d="M22 22V8h32v44H22V38"/>
+                <circle class="af" cx="39" cy="30" r="3.2"/>
+                <path class="a" pathLength="100" d="M3 30h28M25 24l6 6-6 6"/>
+              </svg>
+            </div>
+            <h3>Security</h3>
+            <p class="pillar-tag">Break it before someone else does.</p>
+            <p class="pillar-body">Can LLMs hack? We built an open, end-to-end benchmark for LLM-driven penetration testing: GPT-4o and Llama 3.1-405B both still fall short, and we map exactly where. Then the flip side — running generative AI without handing anyone your data or your model, by sharding the transformer across a decentralized network where one honest node keeps everyone safe.</p>
+            <ul class="refs">
+              <li><a href="https://arxiv.org/abs/2410.17141" target="_blank" rel="noopener"><span class="rt">Towards Automated Penetration Testing</span><span class="rm">UMAP ’25 · 81 cit.</span></a></li>
+              <li><a href="https://arxiv.org/abs/2409.19120" target="_blank" rel="noopener"><span class="rt">Secure Multiparty Generative AI</span><span class="rm">AAAI ’25 · 5 cit.</span></a></li>
             </ul>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+          </article>
+
+          <article class="pillar" data-reveal>
+            <div class="pillar-top">
+              <span class="pillar-n">02</span>
+              <svg class="glyph" viewBox="0 0 60 60" aria-hidden="true">
+                <g class="s">
+                  <rect x="6" y="6" width="12" height="12"/><rect x="24" y="6" width="12" height="12"/><rect x="42" y="6" width="12" height="12"/>
+                  <rect x="6" y="24" width="12" height="12"/><rect x="24" y="24" width="12" height="12"/>
+                  <rect x="6" y="42" width="12" height="12"/><rect x="24" y="42" width="12" height="12"/><rect x="42" y="42" width="12" height="12"/>
+                </g>
+                <rect class="af" x="42" y="24" width="12" height="12"/>
+                <circle class="a" pathLength="100" cx="48" cy="30" r="10.5"/>
+              </svg>
+            </div>
+            <h3>Safety</h3>
+            <p class="pillar-tag">Trust, but detect.</p>
+            <p class="pillar-body">Image generators ship faster than detectors can learn them. E3, an ensemble of expert embedders, updates synthetic-image detectors for brand-new generators from very little data, and beats existing continual-learning methods built for exactly this job.</p>
+            <ul class="refs">
+              <li><a href="https://arxiv.org/abs/2404.08814" target="_blank" rel="noopener"><span class="rt">E3: Ensemble of Expert Embedders</span><span class="rm">CVPR ’24 W · 13 cit.</span></a></li>
+            </ul>
+          </article>
+
+          <article class="pillar" data-reveal>
+            <div class="pillar-top">
+              <span class="pillar-n">03</span>
+              <svg class="glyph" viewBox="0 0 60 60" aria-hidden="true">
+                <path class="s" d="M8 46 20 15l30-3M20 15l14 17 16-20M8 46l26-14M34 32l18 14"/>
+                <path class="a" pathLength="100" d="M8 46 20 15l14 17 18 14"/>
+                <circle class="nd" cx="50" cy="12" r="3.2"/>
+                <circle class="nda" cx="8" cy="46" r="3.2"/><circle class="nda" cx="20" cy="15" r="3.2"/>
+                <circle class="nda" cx="34" cy="32" r="3.2"/><circle class="nda" cx="52" cy="46" r="3.2"/>
+              </svg>
+            </div>
+            <h3>Grounding</h3>
+            <p class="pillar-tag">Show your sources.</p>
+            <p class="pillar-body">Answers should trace back to something real. We turn messy clinical records into patient knowledge graphs, then reason over graphs fast: one LLM call to plan a multi-hop path, or no LLM at all with a 6.7M-parameter edge scorer that runs 100× faster. Before LLMs, it was case-based reasoning for explanations that go beyond what models can tell.</p>
+            <ul class="refs">
+              <li><a href="https://arxiv.org/abs/2511.19648" target="_blank" rel="noopener"><span class="rt">Efficient Multi-Hop QA over Knowledge Graphs</span><span class="rm">IEEE BigData ’25 · 5 cit.</span></a></li>
+              <li><a href="https://arxiv.org/abs/2412.15256" target="_blank" rel="noopener"><span class="rt">Structured Extraction of Real-World Medical Knowledge</span><span class="rm">IEEE BigData ’24 · 16 cit.</span></a></li>
+              <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener"><span class="rt">Knowledge-based XAI through CBR</span><span class="rm">ICCBR ’21 · 13 cit.</span></a></li>
+            </ul>
+          </article>
+
+          <article class="pillar" data-reveal>
+            <div class="pillar-top">
+              <span class="pillar-n">04</span>
+              <svg class="glyph" viewBox="0 0 60 60" aria-hidden="true">
+                <path class="s" d="M4 44h52"/>
+                <path class="s" d="M5 44c11 0 14-30 25-30s14 30 25 30"/>
+                <path class="a" pathLength="100" d="M15 50v8M15 54h30M45 50v8"/>
+                <circle class="af" cx="30" cy="54" r="3.2"/>
+              </svg>
+            </div>
+            <h3>Verification</h3>
+            <p class="pillar-tag">Confidence, with guarantees.</p>
+            <p class="pillar-body">LLM confidence scores lie, and not always in the same direction. Conformal prediction wraps extraction in finite-sample coverage guarantees and knows when to abstain. Plot twist: models were underconfident on FDA drug labels and overconfident on radiology reports, and calibrated thresholds still held ≥90% coverage in both.</p>
+            <ul class="refs">
+              <li><a href="https://arxiv.org/abs/2603.00924" target="_blank" rel="noopener"><span class="rt">Conformal Prediction for Risk-Controlled Medical Entity Extraction</span><span class="rm">AIME ’26 · 3 cit.</span></a></li>
+              <li><a href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/36929" target="_blank" rel="noopener"><span class="rt">Conformal Prediction and Verification of LLM Extractions in EHR Data</span><span class="rm">AAAI-SS ’25 · 8 cit.</span></a></li>
+            </ul>
+          </article>
         </div>
-    </nav>
+      </div>
+    </section>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-title">Manil Shrestha</h1>
-                <h2 class="hero-subtitle">Building Trustworthy, Explainable Machine Intelligence</h2>
-                <p class="hero-tagline">Engineer &bull; Researcher &bull; ML Systems Builder</p>
+    <!-- ============ 03 PAPERS ============ -->
+    <section class="section papers" id="papers" aria-labelledby="papers-title">
+      <div class="wrap split">
+        <div class="split-aside">
+          <div class="sticky">
+            <p class="label"><span class="n">(03)</span>Papers</p>
+            <h2 class="h2 h2-sm" id="papers-title">Twelve publications. One suspiciously <em>exponential</em> curve.</h2>
 
-                <p class="hero-quote">
-                    <em>Designing AI systems that are as transparent as they are powerful, fueled by curiosity and a healthy skepticism of black boxes.</em>
-                </p>
+            <figure class="chart" data-chart>
+              <figcaption>
+                <span class="chart-title">Citations per year</span>
+                <span class="chart-sub">Google Scholar · 2026 is year to date</span>
+              </figcaption>
+              <table class="chart-table">
+                <caption>Citations per year, from Google Scholar</caption>
+                <thead><tr><th scope="col">Year</th><th scope="col">Citations</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2021</th><td>1</td></tr>
+                  <tr><th scope="row">2022</th><td>4</td></tr>
+                  <tr><th scope="row">2023</th><td>2</td></tr>
+                  <tr><th scope="row">2024</th><td>10</td></tr>
+                  <tr><th scope="row">2025</th><td>54</td></tr>
+                  <tr data-note="year to date"><th scope="row">2026</th><td>77</td></tr>
+                </tbody>
+              </table>
+            </figure>
 
-                <div class="hero-buttons">
-                    <a href="assets/ManilShrestha_CV.pdf" class="btn btn-primary" target="_blank">CV</a>
-                    <a href="projects.html" class="btn btn-secondary">Projects</a>
-                    <a href="publications.html" class="btn btn-secondary">Publications</a>
-                    <a href="contact.html" class="btn btn-secondary">Contact</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="intro">
-            <div class="container">
-                <p class="intro-text">
-                    I work at the intersection of <strong>LLMs, knowledge graphs, and ML systems</strong>, building intelligent models that think clearly. With 9+ years in data engineering and 5+ years in machine learning, my work focuses on making AI more <strong>trustworthy, interpretable, and grounded</strong>.
-                </p>
-                <p class="intro-text">
-                    I design systems that scale, pipelines that don't break at 2 a.m., and machine intelligence that can explain itself without gaslighting you.
-                </p>
-            </div>
-        </section>
-
-        <section class="highlights">
-            <div class="container">
-                <h2 class="section-title">Research Focus</h2>
-                <div class="highlights-grid">
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                                <path d="M2 17l10 5 10-5"></path>
-                                <path d="M2 12l10 5 10-5"></path>
-                            </svg>
-                        </div>
-                        <h3>LLM Security & Trustability</h3>
-                        <p>Automated penetration testing, secure multiparty generative AI, and building AI systems you can actually trust.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="2" y1="12" x2="22" y2="12"></line>
-                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                            </svg>
-                        </div>
-                        <h3>Knowledge Graphs & XAI</h3>
-                        <p>Case-based reasoning, knowledge extraction, and making AI explanations actually meaningful.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-                        </div>
-                        <h3>Scalable ML Systems</h3>
-                        <p>Data backbones, distributed pipelines, and ML infrastructure that actually works in production.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </div>
-                        <h3>Computer Vision</h3>
-                        <p>Synthetic image detection, vision transformers, and multimodal learning architectures.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="recent-work">
-            <div class="container">
-                <h2 class="section-title">Recent Publications</h2>
-                <div class="publications-preview">
-                    <article class="pub-card">
-                        <span class="pub-year">2025</span>
-                        <h3>Efficient Multi-Hop Question Answering over Knowledge Graphs via LLM Planning and Embedding-Guided Search</h3>
-                        <p class="pub-venue">IEEE Big Data 2025 - Workshop on Knowledge Graphs and Big Data</p>
-                    </article>
-                    <article class="pub-card">
-                        <span class="pub-year">2025</span>
-                        <h3>Secure Multiparty Generative AI</h3>
-                        <p class="pub-venue">Workshop on Deployable AI at AAAI-2025</p>
-                    </article>
-                    <article class="pub-card">
-                        <span class="pub-year">2024</span>
-                        <h3>Towards Automated Penetration Testing: Introducing LLM Benchmark, Analysis, and Improvements</h3>
-                        <p class="pub-venue">UMAP Workshops 2025 &bull; 30 citations</p>
-                    </article>
-                </div>
-                <a href="publications.html" class="view-all-link">View all publications →</a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Manil Shrestha. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="https://github.com/ManilShrestha" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://linkedin.com/in/manil-shrestha" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://scholar.google.com/citations?user=XSgojYkAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                </div>
-            </div>
+            <a class="text-link" href="https://scholar.google.com/citations?user=XSgojYkAAAAJ" target="_blank" rel="noopener">Full profile on Google Scholar <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div class="split-body">
+          <div class="tools">
+            <div class="chips" role="group" aria-label="Filter by theme">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="c">12</span></button>
+              <button class="chip" type="button" data-filter="security" aria-pressed="false">Security <span class="c">3</span></button>
+              <button class="chip" type="button" data-filter="safety" aria-pressed="false">Safety <span class="c">2</span></button>
+              <button class="chip" type="button" data-filter="grounding" aria-pressed="false">Grounding <span class="c">4</span></button>
+              <button class="chip" type="button" data-filter="verification" aria-pressed="false">Verification <span class="c">3</span></button>
+              <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical <span class="c">5</span></button>
+              <button class="chip" type="button" data-filter="explainability" aria-pressed="false">Explainability <span class="c">3</span></button>
+            </div>
+            <div class="sort" role="group" aria-label="Sort publications">
+              <button type="button" data-sort="year" aria-pressed="true">Newest</button>
+              <button type="button" data-sort="cites" aria-pressed="false">Most cited</button>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-papers-status></p>
+
+          <ol class="papers-list">
+            <li class="paper" data-year="2026" data-cites="0" data-tags="security safety grounding verification" data-sym="PHD" data-tick="Filled ✓">
+              <a class="paper-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:roLk4NBRz8UC" target="_blank" rel="noopener">
+                <span class="p-year">2026</span>
+                <span class="p-body">
+                  <span class="p-title">Trustworthy Generative AI through Security, Safety, Grounding, and Verification</span>
+                  <span class="p-authors"><b>M Shrestha</b></span>
+                  <span class="p-venue">PhD dissertation · Drexel University</span>
+                </span>
+                <span class="p-cites"><span class="p-flag">Dissertation</span></span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2026" data-cites="3" data-tags="verification clinical" data-sym="CONF">
+              <a class="paper-link" href="https://arxiv.org/abs/2603.00924" target="_blank" rel="noopener">
+                <span class="p-year">2026</span>
+                <span class="p-body">
+                  <span class="p-title">Conformal Prediction for Risk-Controlled Medical Entity Extraction Across Clinical Domains</span>
+                  <span class="p-authors"><b>M Shrestha</b>, E Kim</span>
+                  <span class="p-venue">International Conference on Artificial Intelligence in Medicine (AIME)</span>
+                </span>
+                <span class="p-cites"><b>3</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2026" data-cites="0" data-tags="clinical" data-sym="ABP" data-tick="New listing">
+              <a class="paper-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:Se3iqnhoufwC" target="_blank" rel="noopener">
+                <span class="p-year">2026</span>
+                <span class="p-body">
+                  <span class="p-title">Evaluating artifact detection algorithms for the arterial blood pressure waveform acquired from the intensive care unit: A PRECICECAP informatics approach</span>
+                  <span class="p-authors">TK Okeke, <b>M Shrestha</b>, E Moyer, KG Hirsch, TL May, Z He, J Tam, L Faiver, et al.</span>
+                  <span class="p-venue">Biomedical Signal Processing and Control, vol. 124</span>
+                </span>
+                <span class="p-cites"><span class="p-flag">New</span></span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2025" data-cites="5" data-tags="grounding" data-sym="HOPS">
+              <a class="paper-link" href="https://arxiv.org/abs/2511.19648" target="_blank" rel="noopener">
+                <span class="p-year">2025</span>
+                <span class="p-body">
+                  <span class="p-title">Efficient Multi-Hop Question Answering over Knowledge Graphs via LLM Planning and Embedding-Guided Search</span>
+                  <span class="p-authors"><b>M Shrestha</b>, E Kim</span>
+                  <span class="p-venue">IEEE BigData 2025 · Workshop on Knowledge Graphs and Big Data</span>
+                </span>
+                <span class="p-cites"><b>5</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2025" data-cites="8" data-tags="verification clinical" data-sym="EHR">
+              <a class="paper-link" href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/36929" target="_blank" rel="noopener">
+                <span class="p-year">2025</span>
+                <span class="p-body">
+                  <span class="p-title">Conformal Prediction and Verification of Large Language Model Extractions in EHR Data</span>
+                  <span class="p-authors">E Kim, R Foty, <b>M Shrestha</b>, V Seyfert-Margolis</span>
+                  <span class="p-venue">AAAI Fall Symposium Series 2025 · SECURE-AI4H</span>
+                </span>
+                <span class="p-cites"><b>8</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2025" data-cites="5" data-tags="security" data-sym="SMPC">
+              <a class="paper-link" href="https://arxiv.org/abs/2409.19120" target="_blank" rel="noopener">
+                <span class="p-year">2025</span>
+                <span class="p-body">
+                  <span class="p-title">Secure Multiparty Generative AI</span>
+                  <span class="p-authors"><b>M Shrestha</b>, Y Ravichandran, E Kim</span>
+                  <span class="p-venue">AAAI-25 Workshop on Deployable AI</span>
+                </span>
+                <span class="p-cites"><b>5</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2024" data-cites="81" data-tags="security" data-sym="PWN">
+              <a class="paper-link" href="https://arxiv.org/abs/2410.17141" target="_blank" rel="noopener">
+                <span class="p-year">2024</span>
+                <span class="p-body">
+                  <span class="p-title">Towards Automated Penetration Testing: Introducing LLM Benchmark, Analysis, and Improvements</span>
+                  <span class="p-authors">I Isozaki, <b>M Shrestha</b>, R Console, E Kim</span>
+                  <span class="p-venue">UMAP 2025 Workshops</span>
+                </span>
+                <span class="p-cites"><b>81</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2024" data-cites="16" data-tags="grounding clinical" data-sym="MDKG">
+              <a class="paper-link" href="https://arxiv.org/abs/2412.15256" target="_blank" rel="noopener">
+                <span class="p-year">2024</span>
+                <span class="p-body">
+                  <span class="p-title">Structured Extraction of Real World Medical Knowledge using LLMs for Summarization and Search</span>
+                  <span class="p-authors">E Kim, <b>M Shrestha</b>, R Foty, T DeLay, V Seyfert-Margolis</span>
+                  <span class="p-venue">IEEE BigData 2024 · Workshop on Knowledge Graphs and Big Data</span>
+                </span>
+                <span class="p-cites"><b>16</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2024" data-cites="13" data-tags="safety" data-sym="E3">
+              <a class="paper-link" href="https://arxiv.org/abs/2404.08814" target="_blank" rel="noopener">
+                <span class="p-year">2024</span>
+                <span class="p-body">
+                  <span class="p-title">E3: Ensemble of Expert Embedders for Adapting Synthetic Image Detectors to New Generators Using Limited Data</span>
+                  <span class="p-authors">A Azizpour, TD Nguyen, <b>M Shrestha</b>, K Xu, E Kim, MC Stamm</span>
+                  <span class="p-venue">CVPR 2024 Workshops · Media Forensics</span>
+                </span>
+                <span class="p-cites"><b>13</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2021" data-cites="13" data-tags="grounding explainability" data-sym="XCBR">
+              <a class="paper-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">
+                <span class="p-year">2021</span>
+                <span class="p-body">
+                  <span class="p-title">Knowledge-based XAI through CBR: There is more to explanations than models can tell</span>
+                  <span class="p-authors">R Weber, <b>M Shrestha</b>, AJ Johs</span>
+                  <span class="p-venue">ICCBR 2021 Workshops</span>
+                </span>
+                <span class="p-cites"><b>13</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2021" data-cites="4" data-tags="explainability clinical" data-sym="XCTR">
+              <a class="paper-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">
+                <span class="p-year">2021</span>
+                <span class="p-body">
+                  <span class="p-title">Explanation Container in Case-Based Biomedical Question-Answering</span>
+                  <span class="p-authors">P Goel, AJ Johs, <b>M Shrestha</b>, RO Weber</span>
+                  <span class="p-venue">ICCBR 2021 Workshops</span>
+                </span>
+                <span class="p-cites"><b>4</b> cit.</span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="paper" data-year="2021" data-cites="0" data-tags="explainability">
+              <a class="paper-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XSgojYkAAAAJ&amp;citation_for_view=XSgojYkAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">
+                <span class="p-year">2021</span>
+                <span class="p-body">
+                  <span class="p-title">Explainable AI Tutorial</span>
+                  <span class="p-authors">R Weber, <b>M Shrestha</b></span>
+                  <span class="p-venue">Tutorial</span>
+                </span>
+                <span class="p-cites"><span class="p-flag">Tutorial</span></span>
+                <span class="p-go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 PATH ============ -->
+    <section class="section path" id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <div class="path-head">
+          <p class="label"><span class="n">(04)</span>Path</p>
+          <h2 class="h2" id="path-title">The story <em>so far.</em></h2>
+        </div>
+        <ol class="path-list">
+          <li class="path-row" data-reveal>
+            <span class="path-when"><span class="pulse" aria-hidden="true"></span>2025 — Now</span>
+            <div class="path-what"><h3>Quantitative Research Analyst</h3><p class="path-org">Hard Eight</p></div>
+            <p class="path-desc">Modeling chaos: data science intern from June 2025, on the quant research team since April 2026. The rest is proprietary.</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">2021 — 2026</span>
+            <div class="path-what"><h3>PhD, Computer Science</h3><p class="path-org">Drexel University · Graduate Research Assistant</p></div>
+            <p class="path-desc">Dissertation: <cite>Trustworthy Generative AI through Security, Safety, Grounding, and Verification</cite>. Research across LLM security, knowledge graphs, conformal prediction, synthetic-media forensics, and clinical AI, with collaborators in computer science, information science, and engineering. Picked up an MS in Computer Science along the way (2023).</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">2024 — 2025</span>
+            <div class="path-what"><h3>Machine Learning Intern</h3><p class="path-org">RespondHealth</p></div>
+            <p class="path-desc">LLM pipelines that turn biomedical text into ontology-grounded knowledge graphs (UMLS, RxNorm, ICD-10) with conformal verification, built from 250M+ anonymized patient notes alongside clinicians and epidemiologists. Plus medical QA agents grounded in PubMed and FDA data.</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">2024</span>
+            <div class="path-what"><h3>ML Research Intern</h3><p class="path-org">Block Entropy</p></div>
+            <p class="path-desc">Designed a secure multiparty architecture that spreads LLM and diffusion workloads across nodes while protecting both the prompts and the model weights; it became the <cite>Secure Multiparty Generative AI</cite> paper. Also wired Outlines into ExLlamaV2 for structured generation.</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">2016 — 2021</span>
+            <div class="path-what"><h3>Software Engineer</h3><p class="path-org">LIS Nepal · Toptal</p></div>
+            <p class="path-desc">Nearly five years shipping production software and data systems at LIS Nepal, from intern to senior software engineer, then freelancing through Toptal before the PhD.</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">2012 — 2016</span>
+            <div class="path-what"><h3>B.E., Computer Engineering</h3><p class="path-org">Kathmandu University</p></div>
+            <p class="path-desc">Where I learned to build things, and to debug them at 2 a.m.</p>
+          </li>
+          <li class="path-row" data-reveal>
+            <span class="path-when">Off hours</span>
+            <div class="path-what"><h3>Side projects</h3><p class="path-org">github.com/ManilShrestha</p></div>
+            <p class="path-desc"><a class="u" href="https://github.com/isamu-isozaki/LungLens-TB" target="_blank" rel="noopener">LungLens TB</a>, AI-assisted tuberculosis diagnosis for low- and middle-income countries, which won the Advanced Track at Philly CodeFest 2024; <a class="u" href="https://github.com/ManilShrestha/DocuGeniusRAG" target="_blank" rel="noopener">DocuGeniusRAG</a>, for asking documents hard questions; a <a class="u" href="https://github.com/ManilShrestha/FreePomodoroTimer" target="_blank" rel="noopener">free Pomodoro timer</a> written in Swift; and an alarming number of forks.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 05 CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label"><span class="n">(05)</span>Contact</p>
+        <h2 class="contact-title" id="contact-title" data-reveal>Say <em>hello.</em></h2>
+        <p class="contact-lede">Research collaborations, talks, or a good argument about whether LLMs can be trusted. The fastest way to reach me is a message on LinkedIn.</p>
+
+        <a class="cta-row" href="https://www.linkedin.com/in/manil-shrestha" target="_blank" rel="noopener">
+          <span>Message me on <em>LinkedIn</em></span>
+          <span class="cta-go" aria-hidden="true">↗</span>
+        </a>
+
+        <ul class="elsewhere">
+          <li><a href="https://scholar.google.com/citations?user=XSgojYkAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><span class="go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/ManilShrestha" target="_blank" rel="noopener"><span>GitHub</span><span class="go" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="wordmark" aria-hidden="true">Manil Shrestha</p>
+      <div class="footer-row">
+        <p>© 2026 Manil Shrestha</p>
+        <p>Fig. 01 integrates the Lorenz system (σ = 10, ρ = 28, β = 8⁄3) with RK4, live in your browser. No butterflies were harmed.</p>
+        <p>Set in Instrument Serif, Geist &amp; Geist Mono. No cookies, no trackers.</p>
+        <p><a class="u" href="#top">Back to top ↑</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

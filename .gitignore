@@ -21,3 +21,6 @@ build/
 # Logs
 *.log
 npm-debug.log*
+
+# Private: LinkedIn export (contains contact details) — never publish
+Profile.pdf
