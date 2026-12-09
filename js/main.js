@@ -315,8 +315,13 @@
       dot.setAttribute('cx', lx.toFixed(1)); dot.setAttribute('cy', ly.toFixed(1));
     };
     var eyebrow = $('.eyebrow', hero);
+    // Motion: plays by default; starts paused when the visitor's system asks for reduced
+    // motion; an explicit Play/Pause choice wins and is remembered.
+    var savedMotion = function () { try { return localStorage.getItem('motion'); } catch (e) { return null; } };
+    var paused = savedMotion() === 'off' || (savedMotion() !== 'on' && reduce.matches);
+    var heroVisible = true;
     var field = new window.Chaos(canvas, {
-      still: reduce.matches,
+      still: paused,
       onTick: readout,
       place: function (w, hgt) {
         if (w >= 900) return { x: w * 0.73, y: hgt * 0.41, s: Math.min(w * 0.4 / 54, hgt * 0.68 / 56) };
@@ -331,8 +336,23 @@
     paint();
     d.addEventListener('themechange', paint);
 
-    var figBtn = $('.fig-btn');
-    if (figBtn) figBtn.addEventListener('click', function () { field.flap(); });
+    var flapBtn = $('[data-flap]');
+    if (flapBtn) flapBtn.addEventListener('click', function () { field.flap(); });
+    var motionBtn = $('[data-motion-toggle]');
+    var showMotion = function () {
+      if (!motionBtn) return;
+      motionBtn.textContent = paused ? 'Play' : 'Pause';
+      motionBtn.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
+    };
+    var setPaused = function (p, save) {
+      paused = p;
+      field.still = p;
+      if (p) field.stop(); else if (heroVisible) field.start();
+      showMotion();
+      if (save) { try { localStorage.setItem('motion', p ? 'off' : 'on'); } catch (e) { /* private mode */ } }
+    };
+    showMotion();
+    if (motionBtn) motionBtn.addEventListener('click', function () { setPaused(!paused, true); });
     hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var r = hero.getBoundingClientRect();
@@ -351,10 +371,15 @@
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) field.start(); else field.stop(); });
+        entries.forEach(function (e) {
+          heroVisible = e.isIntersecting;
+          if (heroVisible && !paused) field.start(); else field.stop();
+        });
       }).observe(hero);
-    } else field.start();
-    onChange(reduce, function (e) { field.setStill(e.matches); });
+    } else if (!paused) field.start();
+    onChange(reduce, function (e) {
+      if (savedMotion() !== 'on' && savedMotion() !== 'off') setPaused(e.matches, false);
+    });
   }
 
   /* ---------- for the curious ---------- */

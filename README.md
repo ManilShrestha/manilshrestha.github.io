@@ -25,6 +25,10 @@ The paper list in `index.html` is the single source of truth.
 
 To add a paper, copy an existing `<li class="paper">`. Set `data-year`, `data-cites`, `data-tags` (any of `security safety grounding verification clinical explainability`) and, if it should appear in the ticker, a short `data-sym`.
 
+## Shipping CSS/JS changes
+
+GitHub Pages lets browsers cache files for 10 minutes. After editing `css/style.css`, `js/main.js` or `js/chaos.js`, bump the `?v=` number on their links in `index.html` and `404.html` so returning visitors get the new files immediately.
+
 ## Preview locally
 
 ```sh

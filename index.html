@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -54,8 +54,8 @@
     ]
   }
   </script>
-  <script src="js/chaos.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/chaos.js?v=2" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -114,7 +114,10 @@
               <figcaption>
                 <span class="fig-head">
                   <span class="fig-label">Fig. 01 — Lorenz ensemble</span>
-                  <button class="fig-btn" type="button">Flap a butterfly ↻</button>
+                  <span class="fig-actions">
+                    <button class="fig-btn" type="button" data-motion-toggle aria-label="Pause the animation">Pause</button>
+                    <button class="fig-btn" type="button" data-flap>Flap a butterfly ↻</button>
+                  </span>
                 </span>
                 <span class="fig-text">48 trajectories released ~10<sup>−6</sup> apart. Watch them disagree.</span>
                 <span class="fig-read" aria-hidden="true">
