@@ -69,7 +69,7 @@
     this.theta = this.baseTheta;
     this.phi = opt.phi == null ? 0.26 : opt.phi;
     this.tx = 0; this.ty = 0; this.px = 0; this.py = 0;   // pointer parallax: target / current
-    this.colors = { ink: '#121211', accent: '#E5481B' };
+    this.colors = { ink: '#0A0A0B', accent: '#2433FF' };
     this.running = false;
     this.clock = 0; this.acc = 0; this.lastTick = -1;
     this.reveal = this.still || opt.noIntro ? 1 : 0;

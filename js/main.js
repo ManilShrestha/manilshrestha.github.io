@@ -19,7 +19,7 @@
     html.setAttribute('data-theme', t);
     if (save) { try { localStorage.setItem('theme', t); } catch (e) { /* private mode */ } }
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', css('--paper') || (t === 'dark' ? '#0F0F0E' : '#EFEBE3')); });
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', css('--paper') || (t === 'dark' ? '#0B0B0C' : '#F5F5F3')); });
     d.dispatchEvent(new CustomEvent('themechange'));
   }
   setTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
@@ -314,7 +314,7 @@
       poly.setAttribute('points', pts.join(' '));
       dot.setAttribute('cx', lx.toFixed(1)); dot.setAttribute('cy', ly.toFixed(1));
     };
-    var eyebrow = $('.eyebrow', hero);
+    var eyebrow = $('.eyebrow', hero), inner = $('.hero-inner', hero), row = $('.hero-row', hero);
     // Motion: plays by default; starts paused when the visitor's system asks for reduced
     // motion; an explicit Play/Pause choice wins and is remembered.
     var savedMotion = function () { try { return localStorage.getItem('motion'); } catch (e) { return null; } };
@@ -324,17 +324,32 @@
       still: paused,
       onTick: readout,
       place: function (w, hgt) {
-        if (w >= 900) return { x: w * 0.73, y: hgt * 0.41, s: Math.min(w * 0.4 / 54, hgt * 0.68 / 56) };
+        var hb = hero.getBoundingClientRect();
+        if (w >= 900 && inner) {
+          // Desktop: the figure owns columns 8–12 of the grid and the headline keeps to 1–7,
+          // so the two never touch. Vertically it hangs from the eyebrow line to the rule.
+          var cs = getComputedStyle(inner), ib = inner.getBoundingClientRect();
+          var left = ib.left - hb.left + parseFloat(cs.paddingLeft);
+          var right = ib.right - hb.left - parseFloat(cs.paddingRight);
+          var gap = row ? parseFloat(getComputedStyle(row).columnGap) || 24 : 24;
+          var x0 = left + 7 * ((right - left - 11 * gap) / 12 + gap);
+          var top = parseFloat(cs.paddingTop) || 100;
+          var bottom = (row ? row.getBoundingClientRect().top - hb.top : hgt * 0.8) - 36;
+          var s = Math.max(3, Math.min((right - x0) / 56, (bottom - top) / 52));
+          return { x: (x0 + right) / 2, y: (top + bottom) / 2, s: s };
+        }
         // small screens: reserve a band under the eyebrow so the figure never sits on the type
         var room = Math.min(w * 0.8, window.innerHeight * 0.42, 460);
         hero.style.setProperty('--room', Math.round(room) + 'px');
-        var top = eyebrow ? eyebrow.getBoundingClientRect().bottom - hero.getBoundingClientRect().top : 100;
-        return { x: w * 0.5, y: top + 14 + room / 2, s: Math.min(w * 0.9 / 54, room * 1.02 / 56) };
+        var below = eyebrow ? eyebrow.getBoundingClientRect().bottom - hb.top : 100;
+        return { x: w * 0.5, y: below + 14 + room / 2, s: Math.min(w * 0.9 / 54, room * 1.02 / 56) };
       }
     });
     var paint = function () { field.setColors(css('--ink'), css('--accent')); };
     paint();
     d.addEventListener('themechange', paint);
+    // the web fonts change where the headline and the rule sit: measure again once they land
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { field.resize(); });
 
     var flapBtn = $('[data-flap]');
     if (flapBtn) flapBtn.addEventListener('click', function () { field.flap(); });
@@ -384,7 +399,7 @@
 
   /* ---------- for the curious ---------- */
   try {
-    console.log('%cManil Shrestha models chaos.*', 'font: italic 30px "Instrument Serif", Georgia, serif; color: #E5481B;');
+    console.log('%cMANIL SHRESTHA MODELS CHAOS.*', 'font: 800 26px Archivo, "Helvetica Neue", Arial, sans-serif; letter-spacing: -1px; color: #2433FF;');
     console.log('%c*Past performance of models is not indicative of future chaos.\nReading the source? Say hi on LinkedIn: linkedin.com/in/manil-shrestha', 'font: 12px ui-monospace, monospace; color: #888; line-height: 1.6;');
   } catch (e) { /* no console */ }
 })();
