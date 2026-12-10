@@ -1,8 +1,9 @@
 /* ==========================================================================
    manil.app
-   White, ink and one Klein blue. A twelve-column grid and no ornament.
+   White and ink with Nepal's two colors: flag crimson and flag blue.
+   A twelve-column grid and no ornament.
    Type: Archivo (every word, from 68% to 100% width) · JetBrains Mono (numbers and data)
-   Blue means signal: the attractor, live data, links, where you are.
+   Crimson means signal: the attractor, live data, links, where you are.
    ========================================================================== */
 
 :root {
@@ -14,16 +15,17 @@
   --hair: rgba(10, 10, 11, .12);
   --hair-2: rgba(10, 10, 11, .26);
   --rule: #0A0A0B;            /* structural rules */
-  --accent: #2433FF;          /* marks, large type, the attractor */
-  --accent-ink: #1F2BE0;      /* accent at text sizes (7.8:1 on paper) */
+  --accent: #DC143C;          /* Nepal flag crimson: marks, large type, the attractor */
+  --accent-ink: #B8102F;      /* crimson at text sizes (6.1:1 on paper) */
   --on-accent: #FFFFFF;
   --chart-base: #80807F;      /* de-emphasis bars */
   --band: #0A0A0B;            /* ticker and footer */
   --band-fg: #F5F5F3;
   --band-muted: rgba(245, 245, 243, .64);
   --band-hair: rgba(245, 245, 243, .16);
-  --band-accent: #8189FF;
-  --field: #2433FF;           /* the blue contact field */
+  --band-accent: #FF6B81;
+  --blue: #003893;            /* Nepal flag blue as a line: the S in the mark */
+  --field: #003893;           /* Nepal flag blue: the contact field */
   --field-fg: #FFFFFF;
   --field-muted: rgba(255, 255, 255, .8);
   --field-hair: rgba(255, 255, 255, .32);
@@ -50,15 +52,17 @@
   --hair: rgba(242, 242, 239, .13);
   --hair-2: rgba(242, 242, 239, .26);
   --rule: rgba(242, 242, 239, .72);
-  --accent: #6B74FF;          /* OKLCH L .63: inside the dark chart band */
-  --accent-ink: #8C94FF;
+  --accent: #FF4D6A;          /* OKLCH L .68: inside the dark chart band */
+  --accent-ink: #FF7A8D;
   --on-accent: #0B0B0C;
-  --chart-base: #737372;
+  --chart-base: #5E5E5D;      /* darker gray keeps bars apart for red-blind readers */
   --band: #161618;
   --band-fg: #F2F2EF;
   --band-muted: rgba(242, 242, 239, .62);
   --band-hair: rgba(242, 242, 239, .14);
-  --band-accent: #8189FF;
+  --band-accent: #FF6B81;
+  --blue: #4F7BFF;            /* 5.3:1 on dark paper */
+  --field: #0A3FA6;
   color-scheme: dark;
 }
 
@@ -200,13 +204,26 @@ sup { font-size: .7em; line-height: 0; }
   letter-spacing: -.01em;
   position: relative; z-index: 2;
 }
+/* The mark: two paths leave one point. One becomes a crimson M, the other a blue S.
+   main.js replays the drawing on load and on hover, unless reduced motion is on. */
 .brand-mark {
-  width: 24px; height: 24px;
-  fill: none; stroke: var(--accent); stroke-width: 4.2;
-  stroke-linecap: round; stroke-linejoin: round;
-  transition: transform .9s var(--ease);
+  flex: none;
+  width: 26px; height: 26px;
+  fill: none;
+  stroke-width: 6;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 6;
 }
-.brand:hover .brand-mark { transform: rotate(-12deg) scale(1.08); }
+.brand-mark .mk-m { stroke: var(--accent); }
+.brand-mark .mk-s { stroke: var(--blue); }
+.brand-mark .mk-o { fill: var(--ink); transform-box: fill-box; transform-origin: center; }
+.brand-mark.is-drawing path {
+  stroke-dasharray: 1 1;
+  animation: mk-draw 1.15s cubic-bezier(.7, 0, .3, 1) .14s both;
+}
+.brand-mark.is-drawing .mk-o { animation: mk-pop .45s var(--ease) both; }
+@keyframes mk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mk-pop { from { transform: scale(0); } }
 
 .site-nav ol {
   list-style: none; padding: 0;

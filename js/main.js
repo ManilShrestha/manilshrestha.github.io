@@ -30,6 +30,20 @@
     if (stored() !== 'light' && stored() !== 'dark') setTheme(e.matches ? 'dark' : 'light', false);
   });
 
+  /* ---------- the mark draws itself: once on load, again on hover ---------- */
+  var mark = $('.brand-mark'), brand = $('.brand');
+  function drawMark() {
+    if (!mark || reduce.matches || mark.classList.contains('is-drawing')) return;
+    mark.classList.add('is-drawing');
+  }
+  if (mark) {
+    mark.addEventListener('animationend', function (e) {
+      if (e.animationName === 'mk-draw') mark.classList.remove('is-drawing');
+    });
+    if (brand) brand.addEventListener('mouseenter', drawMark);
+    drawMark();
+  }
+
   /* ---------- header: scrolled state, mobile menu, scrollspy ---------- */
   var header = $('.site-header');
   var menuBtn = $('.menu-btn');
@@ -399,7 +413,7 @@
 
   /* ---------- for the curious ---------- */
   try {
-    console.log('%cMANIL SHRESTHA MODELS CHAOS.*', 'font: 800 26px Archivo, "Helvetica Neue", Arial, sans-serif; letter-spacing: -1px; color: #2433FF;');
+    console.log('%cMANIL SHRESTHA MODELS CHAOS.*', 'font: 800 26px Archivo, "Helvetica Neue", Arial, sans-serif; letter-spacing: -1px; color: #DC143C;');
     console.log('%c*Past performance of models is not indicative of future chaos.\nReading the source? Say hi on LinkedIn: linkedin.com/in/manil-shrestha', 'font: 12px ui-monospace, monospace; color: #888; line-height: 1.6;');
   } catch (e) { /* no console */ }
 })();

@@ -7,7 +7,7 @@ Personal site of Manil Shrestha. Static HTML, CSS and JavaScript with no build s
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole site: hero, about, research, papers, path, contact |
-| `css/style.css` | Design system: white, ink and Klein blue on a 12-column grid; Archivo and JetBrains Mono; light and dark themes |
+| `css/style.css` | Design system: white and ink with Nepal flag crimson and blue on a 12-column grid; Archivo and JetBrains Mono; light and dark themes |
 | `js/chaos.js` | Fig. 01, a live Lorenz-attractor ensemble (RK4) drawn on the hero canvas |
 | `js/main.js` | Theme toggle, menu, paper filters/sort, citation chart, ticker |
 | `404.html` | “Lost in phase space” page (GitHub Pages serves it automatically) |
