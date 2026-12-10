@@ -328,7 +328,7 @@
       poly.setAttribute('points', pts.join(' '));
       dot.setAttribute('cx', lx.toFixed(1)); dot.setAttribute('cy', ly.toFixed(1));
     };
-    var eyebrow = $('.eyebrow', hero), inner = $('.hero-inner', hero), row = $('.hero-row', hero);
+    var inner = $('.hero-inner', hero), plot = $('.fig-plot', hero);
     // Motion: plays by default; starts paused when the visitor's system asks for reduced
     // motion; an explicit Play/Pause choice wins and is remembered.
     var savedMotion = function () { try { return localStorage.getItem('motion'); } catch (e) { return null; } };
@@ -337,26 +337,26 @@
     var field = new window.Chaos(canvas, {
       still: paused,
       onTick: readout,
+      // The attractor is drawn into .fig-plot. Seen from this angle it spans x −27.2…29.2
+      // and y −24.4…19.9 around its centre, in units of s (drift and pointer parallax included).
       place: function (w, hgt) {
-        var hb = hero.getBoundingClientRect();
-        if (w >= 900 && inner) {
-          // Desktop: the figure owns columns 8–12 of the grid and the headline keeps to 1–7,
-          // so the two never touch. Vertically it hangs from the eyebrow line to the rule.
-          var cs = getComputedStyle(inner), ib = inner.getBoundingClientRect();
-          var left = ib.left - hb.left + parseFloat(cs.paddingLeft);
-          var right = ib.right - hb.left - parseFloat(cs.paddingRight);
-          var gap = row ? parseFloat(getComputedStyle(row).columnGap) || 24 : 24;
-          var x0 = left + 7 * ((right - left - 11 * gap) / 12 + gap);
-          var top = parseFloat(cs.paddingTop) || 100;
-          var bottom = (row ? row.getBoundingClientRect().top - hb.top : hgt * 0.8) - 36;
-          var s = Math.max(3, Math.min((right - x0) / 56, (bottom - top) / 52));
-          return { x: (x0 + right) / 2, y: (top + bottom) / 2, s: s };
+        var hb = hero.getBoundingClientRect(), pb = plot && plot.getBoundingClientRect();
+        var left = w * 0.5, top = hgt * 0.15, right = w * 0.95, bottom = hgt * 0.8, s;
+        if (pb && pb.width > 40 && pb.height > 40) {
+          left = pb.left - hb.left; top = pb.top - hb.top;
+          right = pb.right - hb.left; bottom = pb.bottom - hb.top;
         }
-        // small screens: reserve a band under the eyebrow so the figure never sits on the type
-        var room = Math.min(w * 0.8, window.innerHeight * 0.42, 460);
-        hero.style.setProperty('--room', Math.round(room) + 'px');
-        var below = eyebrow ? eyebrow.getBoundingClientRect().bottom - hb.top : 100;
-        return { x: w * 0.5, y: below + 14 + room / 2, s: Math.min(w * 0.9 / 54, room * 1.02 / 56) };
+        if (w >= 900) {
+          // Wide: start at the figure's column, sit on the caption, and run on into the
+          // page margin where there is one.
+          var edge = w - (inner ? parseFloat(getComputedStyle(inner).paddingRight) || 0 : 0);
+          right = Math.max(right, edge);
+          s = Math.max(3, Math.min((right - left) / 57, (bottom - top) / 44.5));
+          return { x: left + 27.4 * s, y: bottom - 20 * s, s: s };
+        }
+        // Narrow: centred in its box, above the caption.
+        s = Math.max(3, Math.min((right - left) / 57, (bottom - top) / 44.5));
+        return { x: (left + right) / 2 - s, y: (top + bottom) / 2 + 2.25 * s, s: s };
       }
     });
     var paint = function () { field.setColors(css('--ink'), css('--accent')); };
