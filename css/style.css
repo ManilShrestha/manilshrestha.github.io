@@ -24,7 +24,6 @@
   --band-muted: rgba(245, 245, 243, .64);
   --band-hair: rgba(245, 245, 243, .16);
   --band-accent: #FF6B81;
-  --blue: #003893;            /* Nepal flag blue as a line: the S in the mark */
   --field: #003893;           /* Nepal flag blue: the contact field */
   --field-fg: #FFFFFF;
   --field-muted: rgba(255, 255, 255, .8);
@@ -61,7 +60,6 @@
   --band-muted: rgba(242, 242, 239, .62);
   --band-hair: rgba(242, 242, 239, .14);
   --band-accent: #FF6B81;
-  --blue: #4F7BFF;            /* 5.3:1 on dark paper */
   --field: #0A3FA6;
   color-scheme: dark;
 }
@@ -204,26 +202,21 @@ sup { font-size: .7em; line-height: 0; }
   letter-spacing: -.01em;
   position: relative; z-index: 2;
 }
-/* The mark: two paths leave one point. One becomes a crimson M, the other a blue S.
-   main.js replays the drawing on load and on hover, unless reduced motion is on. */
-.brand-mark {
-  flex: none;
-  width: 26px; height: 26px;
-  fill: none;
-  stroke-width: 6;
-  stroke-linejoin: miter;
-  stroke-miterlimit: 6;
-}
-.brand-mark .mk-m { stroke: var(--accent); }
-.brand-mark .mk-s { stroke: var(--blue); }
-.brand-mark .mk-o { fill: var(--ink); transform-box: fill-box; transform-origin: center; }
-.brand-mark.is-drawing path {
+/* The mark: an M set in Archivo, and an integral sign standing in for the S
+   (Leibniz drew the integral as a long S, for "summa"). main.js has the integral
+   write itself on load and on hover, unless reduced motion is on. The mask's
+   full rect shows the whole glyph whenever it is not drawing. */
+.brand-mark { flex: none; width: 28px; height: 28px; }
+.brand-mark .mk-m { fill: var(--ink); }
+.brand-mark .mk-i { fill: var(--accent); stroke: var(--accent); stroke-linejoin: round; }
+.brand-mark .mk-full { fill: #fff; }
+.brand-mark .mk-pen { fill: none; stroke: #fff; stroke-width: 205; }
+.brand-mark.is-drawing .mk-full { display: none; }
+.brand-mark.is-drawing .mk-pen {
   stroke-dasharray: 1 1;
-  animation: mk-draw 1.15s cubic-bezier(.7, 0, .3, 1) .14s both;
+  animation: mk-draw .95s cubic-bezier(.65, 0, .35, 1) .15s both;
 }
-.brand-mark.is-drawing .mk-o { animation: mk-pop .45s var(--ease) both; }
 @keyframes mk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes mk-pop { from { transform: scale(0); } }
 
 .site-nav ol {
   list-style: none; padding: 0;
